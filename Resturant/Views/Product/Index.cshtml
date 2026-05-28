@@ -1,0 +1,259 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewBag.Title = "Menu Items";
+}
+
+@functions {
+    string GetDeleteModalId(Product prod)
+    {
+        return "#deleteModal" + prod.ProductId;
+    }
+
+    string GetModalId(Product prod)
+    {
+        return "deleteModal" + prod.ProductId;
+    }
+}
+
+<style>
+    body {
+        background-color: #f7f5f2;
+        font-family: 'Segoe UI','Poppins',sans-serif;
+        color: #3e3e3e;
+    }
+
+    .page-title {
+        font-size: 30px;
+        font-weight: 600;
+        color: #6b4f33;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e6dfd7;
+    }
+
+    .btn-create {
+        background-color: #d8b57f;
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        transition: 0.25s;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 500;
+    }
+
+        .btn-create:hover {
+            background-color: #c9a369;
+            color: white;
+        }
+
+    .create-wrapper {
+        margin-bottom: 50px;
+    }
+
+    .product-card {
+        width: 100%;
+        background: #fffdf9;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+        transition: transform 0.2s ease;
+    }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+
+    .product-img {
+        height: 220px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .product-body {
+        padding: 18px 16px;
+    }
+
+    .product-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #6b4f33;
+    }
+
+    .product-desc {
+        font-size: 14px;
+        margin: 8px 0;
+        color: #5e5e5e;
+    }
+
+    .product-price {
+        font-size: 18px;
+        color: #6b4f33;
+        margin-bottom: 5px;
+    }
+
+    .product-stock {
+        font-size: 14px;
+        color: #8a7a67;
+        margin-bottom: 15px;
+    }
+
+    .btn-edit {
+        background-color: #f2e7da;
+        border: 1px solid #e3d3c3;
+        padding: 7px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        color: #6b4f33;
+        margin-right: 6px;
+        transition: 0.25s;
+    }
+
+        .btn-edit:hover {
+            background-color: #e8dbcc;
+        }
+
+    .btn-delete {
+        background-color: #d9534f;
+        color: white;
+        padding: 7px 16px;
+        border-radius: 6px;
+        border: none;
+        transition: 0.25s;
+    }
+
+        .btn-delete:hover {
+            background-color: #c64541;
+        }
+
+    .modal-content {
+        border-radius: 12px;
+        background-color: #fffdf9;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .modal-title {
+        color: #6b4f33;
+        font-weight: 600;
+    }
+
+    .modal-footer .btn-secondary {
+        background-color: #e8dfd3;
+        border: none;
+        color: #6b4f33;
+    }
+
+        .modal-footer .btn-secondary:hover {
+            background-color: #dacebd;
+        }
+
+    .modal-footer .btn-danger {
+        background-color: #d9534f;
+    }
+</style>
+
+
+<div class="page-title">Menu Items</div>
+
+<div class="create-wrapper">
+    <a asp-action="AddEdit"
+       asp-controller="Product"
+       class="btn-create">
+        Create New Item
+    </a>
+</div>
+
+
+<div class="row">
+    @foreach (Product prod in Model)
+    {
+        <div class="col-md-4">
+            <div class="product-card">
+
+                <img src="@Url.Content("~/images/" + prod?.ImageUrl)"
+                     class="product-img"
+                     alt="@prod.Description" />
+
+                <div class="product-body">
+
+                    <div class="product-title">@prod.Name</div>
+
+                    <div class="product-desc">@prod.Description</div>
+
+                    <div class="product-price">@prod.Price.ToString("C")</div>
+
+                    <div class="product-stock">
+                        Quantity in stock: @prod.Stock
+                    </div>
+
+                    <a class="btn-edit"
+                       asp-controller="Product"
+                       asp-action="AddEdit"
+                       asp-route-id="@prod.ProductId">
+                        Edit
+                    </a>
+
+                    <button type="button"
+                            class="btn-delete"
+                            data-bs-toggle="modal"
+                            data-bs-target="@GetDeleteModalId(prod)">
+                        Delete
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="modal fade"
+             id="@GetModalId(prod)"
+             tabindex="-1"
+             aria-hidden="true">
+
+            
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    
+                    <form asp-action="Delete" asp-controller="Product" method="post">
+
+                        <input type="hidden" name="id" value="@prod.ProductId" />
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                Delete Product
+                            </h5>
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close">
+                            </button>
+                        </div>
+
+                        <div class="modal-body">
+                            <p>Are you sure you want to delete <strong>@prod.Name</strong>?</p>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Cancel
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+                                Delete
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,209 @@
+﻿@model Product
+
+@{
+    ViewBag.Title = $"{ViewBag.Operation} Menu Item";
+}
+
+<style>
+
+    body {
+        font-family: 'Segoe UI','Poppins',sans-serif;
+        background-color: #f7f5f2;
+        color: #3e3e3e;
+    }
+
+    .form-container {
+        max-width: 900px;
+        margin: 70px auto;
+        background: #fffdf9;
+        padding: 40px 45px;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    }
+
+    .form-title {
+        font-size: 26px;
+        font-weight: 600;
+        color: #6b4f33;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #e0dcd7;
+        padding-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        font-weight: 500;
+        margin-bottom: 6px;
+        display: block;
+        color: #5a4735;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 6px;
+        border: 1px solid #e2d8cb;
+        background-color: #fff;
+        transition: border-color 0.2s;
+    }
+
+        .form-control:focus {
+            border-color: #d8b57f;
+            outline: none;
+        }
+
+    .check-section {
+        margin-top: 25px;
+        margin-bottom: 10px;
+    }
+
+    .check-column-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #6b4f33;
+    }
+
+    .form-check {
+        margin-bottom: 8px;
+    }
+
+    .form-check-input {
+        margin-right: 6px;
+    }
+
+    .button-row {
+        margin-top: 25px;
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-save {
+        background-color: #d8b57f;
+        color: white;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.25s;
+    }
+
+        .btn-save:hover {
+            background-color: #caa467;
+        }
+
+    .btn-cancel {
+        background-color: #f7efe6;
+        border: 1px solid #e2d3c3;
+        padding: 10px 22px;
+        border-radius: 6px;
+        text-decoration: none;
+        color: #6b4f33;
+        transition: 0.25s;
+    }
+
+        .btn-cancel:hover {
+            background-color: #eadfce;
+        }
+
+</style>
+
+
+<div class="form-container">
+
+    <div class="form-title">
+        @ViewBag.Operation Menu Item
+    </div>
+
+    <form asp-action="AddEdit" method="post" enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="ProductId" />
+        <input type="hidden" asp-for="CategoryId" />
+
+        <div class="form-group">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" name="Name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <input asp-for="Description" class="form-control" name="Description" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Price"></label>
+            <input asp-for="Price" class="form-control" name="Price" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Stock">Quantity In Stock</label>
+            <input asp-for="Stock" class="form-control" name="Stock" />
+            <span asp-validation-for="Stock" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="imageUpload">Upload Image</label>
+            <input type="file" class="form-control" id="imageUpload" name="ImageFile" asp-for="ImageFile" />
+        </div>
+
+        <div class="row check-section">
+            <div class="col">
+                <div class="check-column-title">Categories</div>
+
+                @foreach (Category category in ViewBag.Categories)
+                {
+                    <div class="form-check">
+                        @{
+                            bool isChecked = Model.CategoryId == category.CategoryId;
+                        }
+                        <input type="radio"
+                               class="form-check-input"
+                               id="@category.CategoryId"
+                               name="catId"
+                               value="@category.CategoryId"
+                               @(isChecked ? "checked" : "") />
+
+                        <label class="form-check-label" for="@category.CategoryId">@category.Name</label>
+                    </div>
+                }
+            </div>
+
+            <div class="col">
+                <div class="check-column-title">Ingredients</div>
+
+                @foreach (Ingredient ingredient in ViewBag.Ingredients)
+                {
+                    <div class="form-check">
+                        @{
+                            bool isChecked = Model.ProductIngredients != null &&
+                            Model.ProductIngredients.Any(i => i.IngredientId == ingredient.IngredientId);
+                        }
+                        <input type="checkbox"
+                               class="form-check-input"
+                               id="@ingredient.IngredientId"
+                               name="ingredientIds"
+                               value="@ingredient.IngredientId"
+                               @(isChecked ? "checked" : "") />
+
+                        <label class="form-check-label" for="@ingredient.IngredientId">@ingredient.Name</label>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button type="submit" class="btn-save">Save</button>
+
+            <a asp-action="Index"
+               asp-controller="Product"
+               class="btn-cancel">Cancel</a>
+        </div>
+
+    </form>
+
+</div>

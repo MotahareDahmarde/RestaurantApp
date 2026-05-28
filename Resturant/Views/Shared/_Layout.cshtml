@@ -1,0 +1,175 @@
+﻿@using Resturant.Models
+@using Microsoft.AspNetCore.Http
+
+@{
+    var order = Context.Session.Get<OrderViewModel>("OrderViewModel");
+    var cartCount = order?.OrderItems?.Sum(i => i.Quantity) ?? 0;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Restaurant</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Resturant.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+        :root {
+            --primary-color: #f3e8d9;
+            --accent-color: #c89b5b;
+            --background-color: #fcf9f4;
+            --text-color: #4a3f35;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 0.9rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 1.35rem;
+            color: var(--text-color) !important;
+        }
+
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 500;
+            margin-right: 14px;
+            transition: all 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: var(--accent-color) !important;
+                transform: translateY(-2px);
+            }
+
+        main {
+            background: #ffffff;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+            padding: 2rem 2.5rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        footer.footer {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            padding: 1rem 0;
+            border-top: 2px solid var(--accent-color);
+        }
+
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+            footer a:hover {
+                text-decoration: underline;
+            }
+
+        @@media (max-width: 767px) {
+            main {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    🍽 Restaurant
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarResponsive" aria-controls="navbarResponsive"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between" id="navbarResponsive">
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Order" asp-action="Index">
+                                <i class="bi bi-receipt-cutoff"></i> Orders
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Product" asp-action="Index">
+                                <i class="bi bi-list"></i> Menu Items
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Ingredient" asp-action="Index">
+                                <i class="bi bi-basket"></i> Ingredients
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+
+                        <!-- Cart always visible -->
+                        <ul class="navbar-nav me-3">
+                            <li class="nav-item">
+                                <a class="nav-link position-relative" asp-controller="Order" asp-action="Cart">
+                                    <i class="bi bi-cart3" style="font-size: 1.25rem;"></i>
+
+                                    @if (cartCount > 0)
+                                    {
+                                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success"
+                                              style="font-size: 0.75rem;">
+                                            @cartCount
+                                        </span>
+                                    }
+                                </a>
+                            </li>
+                        </ul>
+
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer text-center">
+        <div class="container">
+            <small>
+                &copy; 2025 - Restaurant ·
+                <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+            </small>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

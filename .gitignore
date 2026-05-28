@@ -1,0 +1,10 @@
+﻿bin/
+obj/
+.vs/
+*.user
+*.suo
+*.nupkg
+.nuget/
+packages/
+publish/
+Thumbs.db

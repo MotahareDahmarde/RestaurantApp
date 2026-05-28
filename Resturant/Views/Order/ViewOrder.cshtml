@@ -1,0 +1,121 @@
+﻿@model IEnumerable<Resturant.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<style>
+    body {
+        background-color: #f7f5f2;
+        font-family: 'Segoe UI','Poppins',sans-serif;
+        color: #3e3e3e;
+    }
+
+    .page-title {
+        font-size: 30px;
+        font-weight: 600;
+        color: #6b4f33;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e6dfd7;
+    }
+
+    .orders-card {
+        background: #fffdf9;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        padding: 25px;
+        margin-top: 25px;
+    }
+
+    .table {
+        width: 100%;
+        background-color: #fffdf9;
+        border-collapse: collapse;
+    }
+
+        .table thead {
+            background-color: #d8b57f;
+            color: white;
+        }
+
+        .table th, .table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #eee5db;
+            vertical-align: top;
+        }
+
+        .table th {
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f4ede6;
+            transition: 0.2s;
+        }
+
+    ul.order-items {
+        padding-left: 20px;
+        margin-bottom: 0;
+    }
+
+        ul.order-items li {
+            color: #4a3b29;
+            margin-bottom: 4px;
+        }
+
+    .empty-orders {
+        text-align: center;
+        font-size: 18px;
+        font-weight: 500;
+        color: #6b4f33;
+        background-color: #fffdf9;
+        border-radius: 10px;
+        padding: 40px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        margin-top: 40px;
+    }
+</style>
+
+<div class="page-title">My Orders</div>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="empty-orders">
+        You haven't placed any orders yet.
+    </div>
+}
+else
+{
+    <div class="orders-card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Order Date</th>
+                    <th>Total Amount</th>
+                    <th>Order Items</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@order.OrderId</td>
+                        <td>@order.OrderDate.ToString("MM/dd/yyyy")</td>
+                        <td>@order.TotalAmount.ToString("C")</td>
+                        <td>
+                            <ul class="order-items">
+                                @foreach (var item in order.OrderItems)
+                                {
+                                    <li>@item.Product.Name - @item.Quantity × @item.Price.ToString("C")</li>
+                                }
+                            </ul>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

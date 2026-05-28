@@ -1,0 +1,143 @@
+﻿@model OrderViewModel
+
+@{
+    ViewBag.Title = "Create Order";
+}
+
+<style>
+    body {
+        background-color: #f7f5f2;
+        font-family: 'Segoe UI','Poppins',sans-serif;
+        color: #3e3e3e;
+    }
+
+    .page-title {
+        font-size: 30px;
+        font-weight: 600;
+        color: #6b4f33;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e6dfd7;
+    }
+
+    .btn-orders {
+        background-color: #d8b57f;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: 0.25s;
+        margin-bottom: 25px;
+        display: inline-block;
+    }
+
+        .btn-orders:hover {
+            background-color: #c9a369;
+            color: white;
+        }
+
+    .product-card {
+        background: #fffdf9;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+        width: 100%;
+        transition: transform 0.2s ease;
+    }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+        }
+
+    .product-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .product-body {
+        padding: 18px;
+    }
+
+    .product-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #6b4f33;
+        margin-bottom: 5px;
+    }
+
+    .product-price {
+        font-size: 16px;
+        color: #6b4f33;
+        margin-bottom: 12px;
+    }
+
+    .qty-input {
+        border-radius: 6px;
+        border: 1px solid #e4ddd4;
+        padding: 8px;
+        margin-bottom: 12px;
+        width: 100%;
+    }
+
+        .qty-input:focus {
+            border-color: #d8b57f;
+            box-shadow: 0 0 0 0.1rem rgba(216,181,127,0.25);
+        }
+
+    .btn-add {
+        background-color: #d8b57f;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: 0.25s;
+        width: 100%;
+    }
+
+        .btn-add:hover {
+            background-color: #c9a369;
+        }
+</style>
+
+
+
+<div class="page-title">Create Order</div>
+
+<a asp-action="Cart" asp-controller="Order" class="btn-orders">My Orders</a>
+
+
+<div class="row">
+    @foreach (Product product in Model.Products)
+    {
+        <div class="col-md-4">
+            <form asp-action="AddItem" method="post">
+
+                <div class="product-card">
+                    <img src="@Url.Content("~/images/" + product?.ImageUrl)"
+                         class="product-img"
+                         alt="@product.Description" />
+
+                    <div class="product-body">
+                        <div class="product-title">@product.Name</div>
+
+                        <div class="product-price">@product.Price.ToString("C")</div>
+
+                        <input type="hidden" name="prodId" value="@product.ProductId" />
+
+                        <input type="number"
+                               name="prodQty"
+                               placeholder="Quantity"
+                               class="qty-input"
+                               min="1" />
+
+                        <button class="btn-add" type="submit">Add to Order</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    }
+</div>

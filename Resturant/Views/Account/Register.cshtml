@@ -1,0 +1,139 @@
+﻿@model Resturant.Models.Register
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    body {
+        background-color: #f7f5f2;
+        font-family: 'Segoe UI','Poppins',sans-serif;
+        color: #3e3e3e;
+    }
+
+    .register-card {
+        background: #fffdf9;
+        border-radius: 12px;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        margin-top: 80px;
+    }
+
+    .register-header {
+        background: transparent;
+        border-bottom: 1px solid #eee6dd;
+        text-align: center;
+        padding: 20px;
+    }
+
+        .register-header h4 {
+            color: #6b4f33;
+            font-weight: 600;
+            margin: 0;
+        }
+
+    .register-body {
+        padding: 25px;
+    }
+
+    .form-label {
+        color: #6b4f33;
+        font-weight: 500;
+    }
+
+    .form-control {
+        border-radius: 6px;
+        border: 1px solid #e4ddd4;
+        padding: 10px;
+    }
+
+        .form-control:focus {
+            border-color: #d8b57f;
+            box-shadow: 0 0 0 0.1rem rgba(216,181,127,0.25);
+        }
+
+    .btn-register {
+        background-color: #d8b57f;
+        border: none;
+        color: white;
+        padding: 10px;
+        border-radius: 6px;
+        transition: 0.25s;
+    }
+
+        .btn-register:hover {
+            background-color: #c9a369;
+            color: white;
+        }
+
+    .login-link {
+        color: #6b4f33;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card register-card">
+
+            <div class="register-header">
+                <h4>@ViewData["Title"]</h4>
+            </div>
+
+            <div class="register-body">
+
+                <form asp-action="Register" method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" class="form-control" placeholder="Enter your password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                        <input asp-for="ConfirmPassword" class="form-control" placeholder="Re-enter your password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-register">Register</button>
+                    </div>
+
+                    <div class="text-center">
+                        <span>Already have an account?</span>
+                        <a asp-controller="Account" asp-action="Login" class="login-link">
+                            Sign in
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

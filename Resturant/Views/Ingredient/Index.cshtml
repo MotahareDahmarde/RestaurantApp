@@ -1,0 +1,180 @@
+﻿@model IEnumerable<Ingredient>
+
+@{
+    ViewBag.Title = "Ingredients";
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', 'Poppins', sans-serif;
+        background-color: #f7f5f2;
+        color: #3e3e3e;
+        margin: 0;
+    }
+
+    .ingredients-container {
+        max-width: 1000px;
+        margin: 60px auto;
+        padding: 30px 40px;
+        background-color: #fffdf9;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #e0dcd7;
+        padding-bottom: 15px;
+    }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #6b4f33;
+            margin: 0;
+        }
+
+    .create-btn {
+        text-decoration: none;
+        background-color: #d8b57f;
+        color: #fff;
+        padding: 9px 18px;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+    }
+
+        .create-btn:hover {
+            background-color: #caa467;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    thead {
+        background-color: #f2eee8;
+    }
+
+    th {
+        text-align: left;
+        font-weight: 600;
+        color: #5a4735;
+        padding: 14px 10px;
+        border-bottom: 2px solid #eadcc7;
+        font-size: 15px;
+    }
+
+    td {
+        padding: 14px 10px;
+        border-bottom: 1px solid #eee2d3;
+        vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #faf6f1;
+    }
+
+    tbody tr:hover {
+        background-color: #f8f2ea;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .action-btn {
+        text-decoration: none;
+        padding: 6px 14px;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.25s ease;
+        display: inline-block;
+    }
+
+    
+    .view-btn {
+        background-color: #f7efe6;
+        border: 1px solid #e2d3c3;
+        color: #6b4f33;
+    }
+
+        .view-btn:hover {
+            background-color: #eadfce;
+        }
+
+    
+    .edit-btn {
+        background-color: #faf3e8;
+        border: 1px solid #e3d5b9;
+        color: #5a442e;
+    }
+
+        .edit-btn:hover {
+            background-color: #e9dcc5;
+        }
+
+    
+    .delete-btn {
+        background-color: #c96e5a;
+        color: white;
+        border: none;
+    }
+
+        .delete-btn:hover {
+            background-color: #b85d4a;
+        }
+
+    .no-data {
+        text-align: center;
+        color: #83786d;
+        font-style: italic;
+        padding: 25px;
+    }
+</style>
+
+<div class="ingredients-container">
+    <div class="header">
+        <h1>Ingredients</h1>
+        <a asp-action="Create" class="create-btn">+ New Ingredient</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.First().Name)</th>
+                <th style="width: 260px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var i in Model)
+                {
+                    <tr>
+                        <td>@i.Name</td>
+                        <td class="actions">
+                            <a asp-action="Details" asp-route-id="@i.IngredientId" class="action-btn view-btn">View</a>
+                            <a asp-action="Edit" asp-route-id="@i.IngredientId" class="action-btn edit-btn">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@i.IngredientId" class="action-btn delete-btn">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="2" class="no-data">No ingredients found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
